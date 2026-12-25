@@ -121,23 +121,31 @@ class BlenderCoD_Preferences(AddonPreferences):
         sub.enabled = self.unit_enum == 'CUSTOM'
         sub.prop(self, "scale_length")
 
+def reload_module(module_name: str) -> None:
+    # Use importlib (Blender 5+) if available, if not, fallback to imp (Blender < 4)
+    try:
+        import importlib
+        importlib.reload(module_name)
+    except ImportError:
+        import imp
+        imp.reload(module_name)
+
 
 # To support reload properly, try to access a package var, if it's there,
 # reload everything
 if "bpy" in locals():
-    import imp
     if "import_xmodel" in locals():
-        imp.reload(import_xmodel)
+        reload_module(import_xmodel)
     if "export_xmodel" in locals():
-        imp.reload(export_xmodel)
+        reload_module(export_xmodel)
     if "import_xanim" in locals():
-        imp.reload(import_xanim)
+        reload_module(import_xanim)
     if "export_xanim" in locals():
-        imp.reload(export_xanim)
+        reload_module(export_xanim)
     if "shared" in locals():
-        imp.reload(shared)
+        reload_module(shared)
     if "PyCoD" in locals():
-        imp.reload(PyCoD)
+        reload_module(PyCoD)
 
 else:
     from . import import_xmodel, export_xmodel, import_xanim, export_xanim
